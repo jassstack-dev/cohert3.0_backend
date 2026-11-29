@@ -178,7 +178,4 @@ export const filterController = async (req, res) => {
       message:'error in the filter controller'
     })
   }
-
-
-
 };
