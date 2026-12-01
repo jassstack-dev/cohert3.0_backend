@@ -134,6 +134,56 @@ export const deleteParticularAddressController = async (req, res) => {
   }
 };
 
+// :addressid UPDATE 
+export const updateParticularAddressController = async (req ,res)=>{
+  try {
+    const {id}= req.params
+  const updateData = req.body
+
+  if(!id){
+    return res.status(400).json({
+      success:false,
+      message: 'id is mandatory'
+    })
+  }
+
+  console.log(id)
+
+  const updateAddress = await addressModel.findOneAndUpdate(
+    {
+      _id: id,
+    },
+     { $set: updateData },
+    {
+        returnDocument: "after",
+        runValidators: true,
+      }
+  )
+
+  if(!updateAddress){
+    return res.status(400).json({
+      success:false,
+      message: 'address not found'
+    })
+  }
+
+  return res.status(200).json({
+    success:true,
+    message: 'address updated successfully'
+  })
+
+    
+  } catch (error) {
+    return res.status(500).json({
+      success:false,
+      message: 'internal server error'
+    })
+    
+  }
+  
+
+}
+
 //:addressId/default
 export const defaultAddressController = async (req, res) => {
   try {
