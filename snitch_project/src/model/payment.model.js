@@ -2,8 +2,6 @@ import mongoose from "mongoose";
 
 const paymentSchema = new mongoose.Schema(
   {
-    
-
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "users",
@@ -33,6 +31,13 @@ const paymentSchema = new mongoose.Schema(
     currency: {
       type: String,
       default: "INR",
+     
+    },
+
+    product :{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'products',
+        required:true
     },
 
     status: {

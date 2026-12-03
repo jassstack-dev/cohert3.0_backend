@@ -42,11 +42,21 @@ const orderSchema = new mongoose.Schema(
     ],
     default: "pending"
   },
+  paymentMethod: {
+    type:String,
+    enum: ['COD', 'ONLINE'],
+    required:true
+  },
 
   paymentStatus: {
     type: String,
     enum: ["pending", "paid", "failed", "refunded"],
     default: "pending"
+  },
+  defaultAddress: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'addresses',
+  
   }
 }
 )
