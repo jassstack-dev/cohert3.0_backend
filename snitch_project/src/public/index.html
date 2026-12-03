@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>payment integration</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+
+    <button>Pay now</button>
+    <script>
+        const btn = document.querySelector('button').addEventListener('click', async () => {
+            try {
+                const response = await axios.post('http://localhost:3000/api/payment/create', {}, {
+                    headers: {
+                        Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjBmYzc4ZTcwNGQ5ZDZkNjY1YmY2MzgiLCJyb2xlIjoic2VsbGVyIiwiaWF0IjoxNzk2Mjk1NzMzLCJleHAiOjE3OTYyOTY2MzN9.v190CA9EbnrZWlxQ20oLHxynBGx-Nw7JEleaPfRs9Xk'
+                    }
+                })
+
+                console.log(response.data)
+
+                const data = response.data;
+
+                const options = {
+                    key: data.key,
+                    amount: data.payment.amount,
+                    currency: data.payment.currency,
+                    name: "Snitch Project",
+                    description: "Order Payment",
+                    order_id: data.payment.razorpayOrderId,
+
+                    handler: async function (paymentResponse) {
+  try {
+    const verifyResponse = await axios.post(
+      "http://localhost:3000/api/payment/verify",
+      {
+        razorpay_order_id: paymentResponse.razorpay_order_id,
+        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+        razorpay_signature: paymentResponse.razorpay_signature
+      },
+      {
+        headers: {
+          Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjBmYzc4ZTcwNGQ5ZDZkNjY1YmY2MzgiLCJyb2xlIjoic2VsbGVyIiwiaWF0IjoxNzk2Mjk1NzMzLCJleHAiOjE3OTYyOTY2MzN9.v190CA9EbnrZWlxQ20oLHxynBGx-Nw7JEleaPfRs9Xk'
+        }
+      }
+    );
+
+    console.log("Verification:", verifyResponse.data);
+
+
+
+    alert("Payment verified successfully!");
+
+  } catch (error) {
+    console.error(error);
+    alert(error.response?.data?.message || "Payment verification failed");
+  }
+},
+
+                    theme: {
+                        color: "#3399cc"
+                    }
+                };
+
+                const razorpay = new Razorpay(options);
+
+                razorpay.open();
+
+            } catch (error) {
+                console.log(error)
+            }
+
+        })
+    </script>
+
+
+</body>
+
+</html>

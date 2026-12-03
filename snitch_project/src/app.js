@@ -1,5 +1,6 @@
 import express from 'express'
 import cookieParser from "cookie-parser";
+import cors from 'cors'
 import connectToDb from './config/db.js';
 import router from './routes/auth.routes.js';
 import productsRouter from './routes/products.routes.js';
@@ -14,6 +15,9 @@ await connectToDb()
 const app = express()
 app.use(express.json())
 app.use(cookieParser())
+app.use(cors({
+    origin: "http://127.0.0.1:5500"
+}))
 
 
 // auth routes

@@ -1,5 +1,3 @@
-import dotenv from 'dotenv'
-dotenv.config()
 import Razorpay from 'razorpay';
 
 
@@ -8,3 +6,15 @@ export const razorpay = new Razorpay({
   key_secret: process.env.RAZORPAY_KEY_SECRET,
 })
 
+export const createPaymentOrder =async (amount, receiptId)=>{
+    const options = {
+        amount: amount * 100,
+        currency: "INR",
+        receipt: receiptId.toString()
+    }
+
+    const paymentOrder = await razorpay.orders.create(options)
+   
+
+    return paymentOrder
+}

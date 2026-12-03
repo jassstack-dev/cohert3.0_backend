@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const paymentSchema = new mongoose.Schema(
   {
-    userId: {
+    user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "users",
       required: true,
@@ -11,14 +11,10 @@ const paymentSchema = new mongoose.Schema(
     razorpayOrderId: {
       type: String,
       required: true,
+      unique: true,
     },
 
     razorpayPaymentId: {
-      type: String,
-      default: null,
-    },
-
-    razorpaySignature: {
       type: String,
       default: null,
     },
@@ -31,24 +27,43 @@ const paymentSchema = new mongoose.Schema(
     currency: {
       type: String,
       default: "INR",
-     
-    },
-
-    product :{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'products',
-        required:true
     },
 
     status: {
       type: String,
-      enum: ["pending", "paid", "failed", "refunded"],
-      default: "pending",
+      enum: ["created", "paid", "failed"],
+      default: "created",
     },
+
+    orderItems: [
+  {
+    productId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "products",
+      required: true,
+    },
+    title: {
+      type: String,
+      required: true,
+    },
+    price: {
+      type: Object,
+      required: true,
+    },
+    size: {
+      type: String,
+      required: true,
+    },
+    quantity: {
+      type: Number,
+      required: true,
+    },
+  },
+],
   },
   { timestamps: true }
 );
 
-const paymentModel = mongoose.model("Payment", paymentSchema);
+const paymentModel = mongoose.model("payments", paymentSchema);
 
 export default paymentModel;
